@@ -4,7 +4,95 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Muhammad Raza | Web Developer</title>
-    <link rel="stylesheet" href="./asset/style.css" />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --bg: #0f172a;
+        --text: #f8fafc;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        margin: 0;
+        padding: 0 20px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 2rem 0;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      header {
+        max-width: 800px;
+        margin: 100px auto;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .subtitle {
+        color: var(--primary);
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        max-width: 1000px;
+        margin: 2rem auto;
+      }
+
+      .skill-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+      }
+
+      /* Animation Class */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
   </head>
   <body>
     <nav>
@@ -52,6 +140,24 @@
       </div>
     </section>
 
-    <script src="./asset/script.js"></script>
+    <script>
+      // Smooth Scroll reveal effect
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        reveals.forEach((element) => {
+          var windowHeight = window.innerHeight;
+          var elementTop = element.getBoundingClientRect().top;
+          var elementVisible = 150;
+          if (elementTop < windowHeight - elementVisible) {
+            element.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", reveal);
+
+      // Initial check
+      reveal();
+    </script>
   </body>
 </html>
